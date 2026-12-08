@@ -765,10 +765,7 @@ a:hover{color:var(--accent)}
   .share-btn.copy{color:#7DD3C3}
 }
 
-/* Bloco de vídeo leve: miniatura que abre o vídeo oficial (nada de autoplay nem preload) */
+/* Vídeo embutido leve: só carrega quando a leitora aperta o play (preload=none) */
 .video-bloco{margin:2rem 0}
-.video-bloco a{display:block;position:relative;border-radius:12px;overflow:hidden;text-decoration:none}
-.video-bloco img{display:block;width:100%;height:auto}
-.video-bloco .video-play{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:.6rem;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0) 55%);color:#fff;font-weight:700;font-size:1.05rem;text-align:center;padding:1rem 1rem 1.3rem}
-.video-bloco .video-play::before{content:"▶";font-size:2rem;line-height:1}
-.video-bloco figcaption{font-size:.9rem;opacity:.75;margin-top:.5rem}
+.video-bloco video{display:block;width:100%;max-width:380px;margin:0 auto;border-radius:12px;background:#000;aspect-ratio:9/16}
+.video-bloco figcaption{font-size:.9rem;opacity:.75;margin-top:.5rem;text-align:center}

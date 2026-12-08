@@ -80,11 +80,11 @@ A marca também informa a presença de niacinamida entre os componentes relacion
 É importante fazer uma observação: a página consultada não apresenta a lista completa de ingredientes. Por isso, não vou atribuir ao produto componentes ou concentrações que não foram informados.
 
 <figure class="video-bloco">
-<a href="https://s.shopee.com.br/W8q5oGUzc" target="_blank" rel="sponsored noopener">
-<img src="/images/hidrabene-fps70-4.jpg" alt="Mulher com o Protetor Solar Hidrabene Clareador FPS 70" loading="lazy" decoding="async">
-<span class="video-play">Assistir ao vídeo oficial (33s)</span>
-</a>
-<figcaption>O vídeo oficial do produto está na galeria da página da Shopee — o link abre a loja oficial em nova aba.</figcaption>
+<video controls preload="none" poster="/images/hidrabene-fps70-video-poster.jpg" playsinline>
+<source src="https://down-ws-br.vod.susercontent.com/api/v4/11110105/mms/br-11110105-6v6x4-mr20c8i5cf0nf3.16000081784919417.mp4" type="video/mp4">
+Seu navegador não suporta a reprodução de vídeo.
+</video>
+<figcaption>Vídeo oficial do produto (33s), da galeria da Shopee — assista aqui mesmo no blog.</figcaption>
 </figure>
 
 ### Por que escolher um protetor solar com FPS 70?
