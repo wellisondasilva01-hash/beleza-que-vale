@@ -1,0 +1,10 @@
+<aside id="bqv-offerbar" aria-label="Oferta">
+  <div class="in">
+    <img src="{{ .Params.image }}" alt="" width="44" height="44" loading="lazy" decoding="async">
+    <div class="txt">
+      <div class="t1">{{ .Params.product.short }} · {{ .Params.product.size }}</div>
+      <div class="t2">★ {{ .Params.product.rating }} · {{ .Params.product.sales }} vendas · Loja Oficial</div>
+    </div>
+    <a class="btn" href="{{ .Params.product.affiliate }}" target="_blank" rel="sponsored noopener">Ver oferta</a>
+  </div>
+</aside>

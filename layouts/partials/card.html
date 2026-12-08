@@ -1,0 +1,13 @@
+<article class="bqv-card">
+  <div class="bqv-card-img">
+    <a href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
+      <img src="{{ .Params.cardImage | default .Params.image }}" alt="{{ .Title }}" loading="lazy" decoding="async">
+    </a>
+  </div>
+  <div class="bqv-card-body">
+    <p class="bqv-card-cats">{{ delimit .Params.categorias " · " }}</p>
+    <h3 class="bqv-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p class="bqv-card-summary">{{ .Params.description }}</p>
+    <a class="bqv-card-link" href="{{ .RelPermalink }}">Ler a análise →</a>
+  </div>
+</article>

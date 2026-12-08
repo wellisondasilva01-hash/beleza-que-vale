@@ -1,0 +1,14 @@
+{{ define "main" }}
+<div class="tax-head">
+  <h1>{{ .Title }}</h1>
+  <p>{{ len .Pages }} {{ if eq (len .Pages) 1 }}análise{{ else }}análises{{ end }}</p>
+</div>
+<section class="wrap">
+  <div class="cards-grid">
+    {{ range .Pages }}
+      {{ partial "card.html" . }}
+    {{ end }}
+  </div>
+  <p class="affiliate-note"><strong>Aviso de afiliado:</strong> o Beleza que Vale participa do Programa de Afiliados Shopee. Ao clicar em “Ver na Shopee” e concluir uma compra, podemos receber uma comissão, sem custo adicional para você.</p>
+</section>
+{{ end }}

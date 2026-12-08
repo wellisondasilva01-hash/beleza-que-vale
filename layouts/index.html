@@ -1,0 +1,38 @@
+{{ define "main" }}
+{{ $posts := where .Site.RegularPages "Type" "posts" }}
+{{ $featured := index $posts 0 }}
+<section class="wrap">
+  {{ with $featured }}
+  <div class="bqv-hero">
+    <div class="bqv-hero-media">
+      <img src="{{ .Params.image }}" alt="Frasco âmbar com conta-gotas e caixa do {{ .Params.product.name }} 30ml" width="1000" height="1000">
+    </div>
+    <div class="bqv-hero-text">
+      <p class="bqv-hero-cats">{{ delimit .Params.categorias " · " }}</p>
+      <h2 class="bqv-hero-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <p class="bqv-hero-summary">{{ .Params.description }}</p>
+      <p class="bqv-hero-rating"><b>{{ .Params.product.rating }}</b> <span class="stars" aria-hidden="true">★★★★★</span> <span>~{{ .Params.product.reviews }} avaliações · Loja Oficial</span></p>
+      <a class="btn-cta" href="{{ .RelPermalink }}">Ler a análise</a>
+    </div>
+  </div>
+  {{ end }}
+
+  <div class="cats-strip" aria-label="Categorias">
+    {{ range $name, $tax := .Site.Taxonomies.categorias }}
+      <a class="cat-chip" href="{{ $tax.Page.RelPermalink }}">{{ $tax.Page.Title }}</a>
+    {{ end }}
+    {{ range $name, $tax := .Site.Taxonomies.tags }}
+      <a class="cat-chip" href="{{ $tax.Page.RelPermalink }}">{{ $tax.Page.Title }}</a>
+    {{ end }}
+  </div>
+
+  <h2 class="cards-title">Últimas análises</h2>
+  <div class="cards-grid">
+    {{ range $posts }}
+      {{ partial "card.html" . }}
+    {{ end }}
+  </div>
+
+  <p class="affiliate-note"><strong>Aviso de afiliado:</strong> o Beleza que Vale é um blog de curadoria e participa do Programa de Afiliados Shopee. Ao clicar em “Ver na Shopee” e concluir uma compra, podemos receber uma comissão, sem custo adicional para você. Os preços e a disponibilidade são os da Shopee no momento da compra e podem mudar sem aviso.</p>
+</section>
+{{ end }}

@@ -1,0 +1,32 @@
+<div class="topbar"><strong>Beleza que Vale</strong> — Reviews honestos de produtos de beleza testados de verdade: o que vale a pena e o que não vale, antes de você gastar.</div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="/" aria-label="Beleza que Vale — início">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/images/logo-v2-transparente-escuro.png">
+        <img src="/images/logo-v2-transparente.png" alt="Beleza que Vale" width="300" height="113">
+      </picture>
+    </a>
+    <div class="header-spacer"></div>
+    <nav class="site-nav" aria-label="Menu principal">
+      <a href="/"{{ if .IsHome }} aria-current="page"{{ end }}>Início</a>
+      <a href="/categorias/skincare/">Skincare</a>
+      <a href="/categorias/review-de-beleza/">Reviews</a>
+      <a href="https://garimpos-da-mi.vercel.app/" target="_blank" rel="noopener">Garimpos na Shopee ↗</a>
+      <a href="/2026/12/serum-vitamina-c-principia-vc-10.html#faq">Dúvidas</a>
+    </nav>
+    <a class="search-btn" href="/busca/" aria-label="Buscar no blog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+    </a>
+    <details class="menu-mobile">
+      <summary>Menu <span aria-hidden="true">▾</span></summary>
+      <nav aria-label="Menu principal móvel">
+        <a href="/">Início</a>
+        <a href="/categorias/skincare/">Skincare</a>
+        <a href="/categorias/review-de-beleza/">Reviews</a>
+        <a href="https://garimpos-da-mi.vercel.app/" target="_blank" rel="noopener">Garimpos na Shopee ↗</a>
+        <a href="/2026/12/serum-vitamina-c-principia-vc-10.html#faq">Dúvidas</a>
+      </nav>
+    </details>
+  </div>
+</header>

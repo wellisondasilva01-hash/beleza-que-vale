@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div class="search-page">
+  <h1>Buscar no blog</h1>
+  <p>Digite o nome do produto, marca ou assunto.</p>
+  <form class="search-box" id="search-form" role="search">
+    <input type="search" id="search-input" name="q" placeholder="Ex.: sérum de vitamina C" aria-label="Buscar no blog" autocomplete="off">
+    <button type="submit">Buscar</button>
+  </form>
+  <div id="search-results" aria-live="polite"></div>
+</div>
+{{ end }}
+
+{{ define "scripts" }}
+{{ $js := resources.Get "js/search.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" defer></script>
+{{ end }}

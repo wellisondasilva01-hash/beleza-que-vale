@@ -1,0 +1,49 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{{- $title := .Site.Title -}}
+{{- if .IsHome -}}
+  {{- $title = .Site.Title -}}
+{{- else if .Title -}}
+  {{- $title = printf "%s | Beleza que Vale" .Title -}}
+{{- end -}}
+<title>{{ $title }}</title>
+{{- $desc := .Params.description | default .Site.Params.description -}}
+<meta name="description" content="{{ $desc }}">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="{{ .Permalink }}">
+{{- $ogImage := .Params.cover | default "/images/capa-post-01-1200x675.png" -}}
+<meta property="og:site_name" content="Beleza que Vale">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:image" content="{{ $ogImage | absURL }}">
+{{- if .IsPage -}}
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05-03:00" }}">
+{{- else -}}
+<meta property="og:type" content="website">
+{{- end -}}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $ogImage | absURL }}">
+<link rel="icon" type="image/png" href="/images/logo-v2-transparente.png">
+{{- with .OutputFormats.Get "rss" -}}
+<link rel="alternate" type="application/rss+xml" title="Beleza que Vale" href="{{ .RelPermalink }}">
+{{- end -}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Karla:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+{{- $css := resources.Get "css/main.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{- if .IsPage -}}
+{{- $blogposting := dict "@type" "BlogPosting" "headline" .Title "description" $desc "datePublished" (.Date.Format "2006-01-02") "dateModified" (.Lastmod.Format "2006-01-02") "author" (dict "@type" "Organization" "name" "Beleza que Vale" "url" .Site.BaseURL) "publisher" (dict "@type" "Organization" "name" "Beleza que Vale") "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink) "image" ($ogImage | absURL) -}}
+{{- $review := dict "@type" "Review" "name" .Title "reviewBody" "Análise editorial baseada nas informações disponíveis do produto e da oferta comercial. Considera os indicadores de vendas, avaliações de compradores, identificação da loja oficial e os cuidados necessários antes da escolha. Não apresenta resultados de teste pessoal nem atribui nota editorial." -}}
+{{- $product := dict "@type" "Product" "name" .Params.product.name "brand" (dict "@type" "Brand" "name" .Params.product.brand) "description" $desc "review" $review -}}
+{{- $ld := dict "@context" "https://schema.org" "@graph" (slice $blogposting $product) -}}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{- else -}}
+{{- $ld := dict "@context" "https://schema.org" "@type" "WebSite" "name" "Beleza que Vale" "url" .Site.BaseURL "description" .Site.Params.description "inLanguage" "pt-BR" -}}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{- end -}}

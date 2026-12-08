@@ -1,0 +1,44 @@
+{{ define "main" }}
+<article class="post-body post-article">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Você está aqui">
+      <a href="/">Início</a><span class="sep">›</span>
+      <a href="/categorias/skincare/">Skincare</a><span class="sep">›</span>
+      <span>{{ .Title }}</span>
+    </nav>
+    <header class="post-head">
+      <span class="chip">{{ delimit .Params.categorias " · " }}</span>
+      <h1>{{ .Title }}</h1>
+      <p class="standfirst">{{ .Params.description }}</p>
+      <p class="byline">Por <strong>Beleza que Vale</strong> · {{ partial "date-ptbr.html" .Date }}</p>
+    </header>
+    <div class="hero">
+      <div class="hero-photo">
+        <img src="{{ .Params.image }}" alt="Frasco âmbar com conta-gotas e caixa do {{ .Params.product.name }} 30ml" width="1000" height="1000">
+      </div>
+      <div class="hero-info">
+        <h2>{{ .Params.product.name }}</h2>
+        <span class="official">✓ {{ .Params.product.seller }}</span>
+        <div class="rating-row">
+          <span class="rating-stars" aria-hidden="true">★★★★★</span>
+          <span class="rating-num">{{ .Params.product.rating }}</span>
+          <span class="rating-sub">de 5 · ~{{ .Params.product.reviews }} avaliações de compradores na Shopee</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><b>{{ .Params.product.sales }}</b><span>vendas totais</span></div>
+          <div class="stat"><b>{{ .Params.product.size }}</b><span>quantidade</span></div>
+          <div class="stat"><b>Loja Oficial</b><span>procedência</span></div>
+        </div>
+        <a class="cta" href="{{ .Params.product.affiliate }}" target="_blank" rel="sponsored noopener">Ver na Shopee</a>
+        <p class="cta-note">Você será levada para a página do produto na Shopee.</p>
+      </div>
+    </div>
+    <div class="article">
+      {{ .Content }}
+    </div>
+    {{ partial "share.html" . }}
+    <p class="disclosure"><strong>Divulgação de afiliado (#publi):</strong> este artigo contém links de afiliados. Podemos receber uma comissão caso você realize uma compra pelos links indicados, sem custo adicional para você. Nossa proposta é apresentar informações claras para ajudar na sua decisão.</p>
+  </div>
+</article>
+{{ partial "offerbar.html" . }}
+{{ end }}

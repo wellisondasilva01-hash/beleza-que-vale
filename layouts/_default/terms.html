@@ -1,0 +1,13 @@
+{{ define "main" }}
+<div class="tax-head">
+  <h1>{{ .Title }}</h1>
+  <p>Escolha um assunto para ver as análises.</p>
+</div>
+<section class="wrap">
+  <div class="cats-strip" aria-label="Assuntos">
+    {{ range .Pages }}
+      <a class="cat-chip" href="{{ .RelPermalink }}">{{ .Title }} ({{ len .Pages }})</a>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,44 @@
+# Beleza que Vale — Hugo
+# Deploy: Cloudflare Pages (ver README.md). NÃO publicar sem revisar.
+baseURL = "https://belezaquevale.pages.dev/"
+languageCode = "pt-BR"
+defaultContentLanguage = "pt-BR"
+title = "Beleza que Vale | Reviews de Skincare e Beleza"
+enableRobotsTXT = false
+
+[languages]
+  [languages.pt-BR]
+    languageCode = "pt-BR"
+    languageName = "Português (Brasil)"
+    weight = 1
+
+[params]
+  description = "Reviews de beleza e skincare com análises transparentes, informações sobre produtos, comparações e dicas para escolher melhor antes de comprar."
+  author = "Beleza que Vale"
+  storeURL = "https://garimpos-da-mi.vercel.app/"
+  storeName = "Garimpos na Shopee"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+[taxonomies]
+  category = "categorias"
+  tag = "tags"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[outputFormats.JSON]
+  mediaType = "application/json"
+  baseName = "index"
+  isPlainText = true
+
+[sitemap]
+  changefreq = "weekly"
+  filename = "sitemap.xml"
+  priority = 0.5
