@@ -3,7 +3,7 @@ title: "Sérum Principia Vitamina C VC-10 é bom? Análise antes de comprar"
 date: 2026-12-07T05:18:00-03:00
 lastmod: 2026-12-08T09:48:00-03:00
 description: "Sérum Principia Vitamina C VC-10 é bom? Conheça suas características, avaliações, pontos positivos e cuidados antes de comprar."
-url: "/2026/12/serum-vitamina-c-principia-vc-10.html"
+url: "/2026/12/serum-vitamina-c-principia-vc-10"
 image: "/images/img1-hero-frasco-caixa.jpg"
 cardImage: "/images/img2-frasco-aberto.jpg"
 cover: "/images/capa-post-01-1200x675.png"
