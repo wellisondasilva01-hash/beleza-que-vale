@@ -9,7 +9,7 @@
     </div>
     <div class="bqv-hero-text">
       <p class="bqv-hero-cats">{{ delimit .Params.categorias " · " }}</p>
-      <h2 class="bqv-hero-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <h1 class="bqv-hero-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h1>
       <p class="bqv-hero-summary">{{ .Params.description }}</p>
       <p class="bqv-hero-rating"><b>{{ .Params.product.rating }}</b> <span class="stars" aria-hidden="true">★★★★★</span> <span>~{{ .Params.product.reviews }} avaliações · Loja Oficial</span></p>
       <a class="btn-cta" href="{{ .RelPermalink }}">Ler a análise</a>
