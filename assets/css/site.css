@@ -222,3 +222,11 @@ a:hover{color:var(--accent)}
 .video-bloco{margin:2rem 0}
 .video-bloco video{display:block;width:100%;max-width:380px;margin:0 auto;border-radius:12px;background:#000;aspect-ratio:9/16}
 .video-bloco figcaption{font-size:.9rem;opacity:.75;margin-top:.5rem;text-align:center}
+
+/* ---- caixa "Completa o look" — liga o post à vitrine Garimpos da Mi ---- */
+.store-cta{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:14px;padding:22px 24px;margin:36px 0}
+.store-cta h2{font-family:"Lora",Georgia,serif;font-size:24px;margin:0 0 8px;color:var(--text)}
+.store-cta p{margin:0 0 16px;color:var(--text)}
+.store-cta p:last-child{margin-bottom:0}
+.store-cta .cta{display:inline-flex;justify-content:center;min-height:48px}
+.store-cta .cta-note{font-size:13.5px;color:var(--muted);margin:10px 0 0;text-align:left}
